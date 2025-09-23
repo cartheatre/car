@@ -150,7 +150,7 @@
                     <div class="menu-item-logo"><img src="icons/dazn.png" width="50"></div>
                     <div class="menu-item-text">DZAN</div>
                 </li>
-                <li data-bg="backgrounds/waze.png" data-url="https://waze.com/livemap">
+                <li data-bg="backgrounds/waze.png" data-url="https://waze.com/livemap" data-direct-link="true">
                     <div class="menu-item-logo"><img src="icons/waze.png" width="50"></div>
                     <div class="menu-item-text">Waze</div>
                 </li>
@@ -170,7 +170,7 @@
             const actionButton = document.getElementById('action-button');
 
             // Function to handle activating a nav item and updating content
-            function activateNavItem(item) {
+  function activateNavItem(item) {
                 // Remove 'active' class from all items
                 navItems.forEach(nav => nav.classList.remove('active'));
                 // Add 'active' class to the clicked item
@@ -180,9 +180,19 @@
                 const newBg = item.getAttribute('data-bg');
                 backgroundContainer.style.backgroundImage = `url('${newBg}')`;
 
+                // Determine the URL based on the data-direct-link flag
+                const originalUrl = item.getAttribute('data-url');
+                const isDirectLink = item.hasAttribute('data-direct-link') && item.getAttribute('data-direct-link') === 'true';
+
+                let finalUrl;
+                if (isDirectLink) {
+                    finalUrl = originalUrl;
+                } else {
+                    finalUrl = 'https://www.youtube.com/redirect?q=' + originalUrl;
+                }
+                
                 // Show and update the action button
-                const newUrl = 'https://www.youtube.com/redirect?q=' + item.getAttribute('data-url');
-                actionButton.href = newUrl;
+                actionButton.href = finalUrl;
                 actionButton.style.opacity = '1'; // Make button visible with smooth transition
             }
 
